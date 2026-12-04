@@ -1,0 +1,54 @@
+{
+  "rows": 10000,
+  "columns": 23,
+  "missing_values": 0,
+  "churn_rate": 20.37,
+  "churned": 2037,
+  "by_geography": {
+    "France": 16.2,
+    "Germany": 32.4,
+    "Spain": 16.7
+  },
+  "by_gender": {
+    "Female": 25.1,
+    "Male": 16.5
+  },
+  "by_active": {
+    "Active": 14.3,
+    "Inactive": 26.9
+  },
+  "by_products": {
+    "1": 27.7,
+    "2": 7.6,
+    "3": 82.7,
+    "4": 100.0
+  },
+  "by_age_band": {
+    "18-30": 7.5,
+    "31-40": 12.1,
+    "41-50": 34.0,
+    "51-60": 56.2,
+    "60+": 24.8
+  },
+  "by_balance_band": {
+    "0": 13.8,
+    "0-50k": 34.7,
+    "50-100k": 19.9,
+    "100-150k": 25.8,
+    "150k+": 23.1
+  },
+  "by_has_card": {
+    "0": 20.8,
+    "1": 20.2
+  },
+  "count_by_products": {
+    "1": 5084,
+    "2": 4590,
+    "3": 266,
+    "4": 60
+  },
+  "mean_age_churned": 44.8,
+  "mean_age_retained": 37.4,
+  "zero_balance_share": 36.2,
+  "germany_zero_balance_share": 0.0
+}

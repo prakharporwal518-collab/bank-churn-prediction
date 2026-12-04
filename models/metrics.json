@@ -1,0 +1,134 @@
+{
+  "best_model": "XGBoost",
+  "threshold": 0.34572914242744446,
+  "results": {
+    "Logistic Regression": {
+      "cv_roc_auc": 0.767792277836099,
+      "threshold": 0.5662114092566632,
+      "test_at_0.5": {
+        "accuracy": 0.6985,
+        "precision": 0.3733850129198966,
+        "recall": 0.7100737100737101,
+        "f1": 0.489415749364945,
+        "roc_auc": 0.7766518444484546
+      },
+      "test": {
+        "accuracy": 0.7535,
+        "precision": 0.4268707482993197,
+        "recall": 0.6167076167076168,
+        "f1": 0.5045226130653266,
+        "roc_auc": 0.7766518444484546
+      }
+    },
+    "Decision Tree": {
+      "cv_roc_auc": 0.8306760023499725,
+      "threshold": 0.6362689675691758,
+      "test_at_0.5": {
+        "accuracy": 0.7625,
+        "precision": 0.4518413597733711,
+        "recall": 0.7837837837837838,
+        "f1": 0.573225516621743,
+        "roc_auc": 0.8410984173696039
+      },
+      "test": {
+        "accuracy": 0.8145,
+        "precision": 0.5352941176470588,
+        "recall": 0.6707616707616708,
+        "f1": 0.5954198473282443,
+        "roc_auc": 0.8410984173696039
+      }
+    },
+    "Random Forest": {
+      "cv_roc_auc": 0.856537931831534,
+      "threshold": 0.5535263710793443,
+      "test_at_0.5": {
+        "accuracy": 0.836,
+        "precision": 0.583864118895966,
+        "recall": 0.6756756756756757,
+        "f1": 0.6264236902050114,
+        "roc_auc": 0.8631929309895411
+      },
+      "test": {
+        "accuracy": 0.8505,
+        "precision": 0.6398963730569949,
+        "recall": 0.6068796068796068,
+        "f1": 0.6229508196721312,
+        "roc_auc": 0.8631929309895411
+      }
+    },
+    "Gradient Boosting": {
+      "cv_roc_auc": 0.8610499272856855,
+      "threshold": 0.3549692951451456,
+      "test_at_0.5": {
+        "accuracy": 0.8695,
+        "precision": 0.7829457364341085,
+        "recall": 0.4963144963144963,
+        "f1": 0.6075187969924812,
+        "roc_auc": 0.8689089706038857
+      },
+      "test": {
+        "accuracy": 0.859,
+        "precision": 0.670299727520436,
+        "recall": 0.6044226044226044,
+        "f1": 0.6356589147286822,
+        "roc_auc": 0.8689089706038857
+      }
+    },
+    "XGBoost": {
+      "cv_roc_auc": 0.8627693078175112,
+      "threshold": 0.34572914242744446,
+      "test_at_0.5": {
+        "accuracy": 0.8675,
+        "precision": 0.7795275590551181,
+        "recall": 0.4864864864864865,
+        "f1": 0.5990922844175491,
+        "roc_auc": 0.8670858840350367
+      },
+      "test": {
+        "accuracy": 0.8505,
+        "precision": 0.6384615384615384,
+        "recall": 0.6117936117936118,
+        "f1": 0.6248431618569636,
+        "roc_auc": 0.8670858840350367
+      }
+    }
+  },
+  "confusion_matrix": [
+    [
+      1452,
+      141
+    ],
+    [
+      158,
+      249
+    ]
+  ],
+  "top_features_shap": {
+    "Age": 0.8092,
+    "Number of products": 0.7246,
+    "Active member": 0.302,
+    "Gender: Male": 0.2393,
+    "Geography: Germany": 0.2197,
+    "Balance": 0.1356,
+    "Active x products": 0.1138,
+    "Estimated salary": 0.0966,
+    "Balance / salary": 0.0919,
+    "Credit score": 0.0905
+  },
+  "risk_bands": {
+    "Low": {
+      "customers": 1547,
+      "actual_churn_rate": 9.0
+    },
+    "Medium": {
+      "customers": 266,
+      "actual_churn_rate": 40.2
+    },
+    "High": {
+      "customers": 187,
+      "actual_churn_rate": 86.1
+    }
+  },
+  "top_decile_churn_rate": 84.5,
+  "test_size": 2000
+}
