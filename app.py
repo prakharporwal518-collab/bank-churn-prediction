@@ -99,7 +99,7 @@ def gauge(p: float, title="Churn probability"):
                "steps": [{"range": [lo * 100, min(hi, 1) * 100], "color": "#f1f5f9"} for lo, hi, *_ in BANDS],
                "threshold": {"line": {"color": "black", "width": 3}, "value": load_model()[0]["threshold"] * 100}},
     ))
-    fig.update_layout(height=260, margin=dict(l=20, r=20, t=50, b=10))
+    fig.update_layout(height=260, margin=dict(l=35, r=40, t=50, b=10))
     return fig
 
 

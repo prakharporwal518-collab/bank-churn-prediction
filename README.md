@@ -1,5 +1,7 @@
 # 🏦 Predictive Modeling & Risk Scoring for Bank Customer Churn
-🔗 **Live demo:** https://bank-churn-prakhar.streamlit.app
+🔗 **Live demo:** https://bank-churn-prakhar.streamlit.app  
+🎥 **Demo video:** [Watch on Google Drive](https://drive.google.com/file/d/12zJ84SIBz_hbLTQdPXnF6uN0N1BUkw0H/view)  
+📘 **Research paper:** [reports/Research_Paper.pdf](reports/Research_Paper.pdf)
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-orange)
@@ -43,6 +45,7 @@ Banks hold rich customer data but usually find out about churn **after** it happ
 4. **Models** – Logistic Regression (baseline), Decision Tree, Random Forest, Gradient Boosting, XGBoost
 5. **Threshold tuning** – F1-optimal decision threshold chosen on cross-validation folds (not the test set)
 6. **Explainability** – feature importance, SHAP values, partial dependence plots
+7. **Forecast & uncertainty** – out-of-fold churn forecast, bootstrap confidence intervals, calibration, portfolio what-if scenarios
 
 ## 📊 Results (held-out test set, 2,000 customers)
 
@@ -57,6 +60,20 @@ Banks hold rich customer data but usually find out about churn **after** it happ
 - XGBoost was selected for the highest **cross-validated** ROC-AUC; Gradient Boosting is effectively tied.
 - **Risk bands work:** on unseen customers, the *High* band churned at **86%**, *Medium* at **40%**, *Low* at **9%**.
 - The riskiest **10%** of customers churned at **~85%** — about **4×** the base rate.
+
+### Forecast, uncertainty & scenarios
+
+| | |
+|---|---|
+| Forecast churners (out-of-fold) | **2,025** (95% interval 1,963–2,088) vs **2,037** actual |
+| ROC-AUC across CV folds | 0.863 ± 0.010 |
+| Test ROC-AUC 95% bootstrap CI | 0.845 – 0.887 |
+| Brier score (calibration) | 0.100 (no-skill baseline 0.162) |
+| Re-activate inactive members | −22% expected churn |
+| Move 1-product customers to 2 products | −34% expected churn |
+| Both combined | −50% expected churn |
+
+![Scenario analysis](reports/figures/14_scenarios.png)
 
 ![Model comparison](reports/figures/07_model_comparison.png)
 
@@ -99,6 +116,7 @@ pip install -r requirements.txt
 
 python src/eda.py        # EDA figures -> reports/figures/
 python src/train.py      # trains all models -> models/churn_model.joblib + metrics.json
+python src/uncertainty.py # forecast, confidence intervals, calibration, scenarios
 streamlit run app.py     # opens the dashboard at http://localhost:8501
 ```
 
@@ -119,10 +137,12 @@ bank-churn-prediction/
 ├── src/
 │   ├── features.py             # cleaning, feature engineering, pipeline
 │   ├── eda.py                  # EDA figures + summary stats
-│   └── train.py                # training, evaluation, SHAP, PDP
+│   ├── train.py                # training, evaluation, SHAP, PDP
+│   └── uncertainty.py          # forecast, bootstrap CIs, calibration, scenarios
 ├── models/
 │   ├── churn_model.joblib      # trained pipeline + threshold
 │   ├── metrics.json            # all model metrics
+│   ├── uncertainty.json        # forecast / CI / scenario results
 │   └── eda_summary.json
 ├── notebooks/churn_analysis.ipynb
 ├── reports/
@@ -135,7 +155,8 @@ bank-churn-prediction/
 
 ## 📄 Deliverables
 
-- 📘 [Research paper](reports/Research_Paper.pdf) – EDA, modeling, insights, recommendations
+- 📘 [Research paper](reports/Research_Paper.pdf) – EDA, modeling, forecast & uncertainty, insights, recommendations
+- 🎥 [Demo video](https://drive.google.com/file/d/12zJ84SIBz_hbLTQdPXnF6uN0N1BUkw0H/view) – walkthrough of the dashboard
 - 📊 Streamlit dashboard – `app.py`
 - 📝 [Executive summary](reports/Executive_Summary.pdf) – 2-page brief for non-technical stakeholders
 
